@@ -37,7 +37,7 @@ if (!fs.existsSync(analyticsPath)) {
   failures.push('js/analytics.js: missing file');
 } else {
   const analytics = fs.readFileSync(analyticsPath, 'utf8');
-  for (const expected of ['generate_lead', 'click_line', 'click_phone', 'click_estimate']) {
+  for (const expected of ['contact_form_success', 'select_area', 'generate_lead', 'click_line', 'click_phone', 'click_estimate']) {
     if (!analytics.includes(expected)) failures.push(`js/analytics.js: missing ${expected}`);
   }
 }

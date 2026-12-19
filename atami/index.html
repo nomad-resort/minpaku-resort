@@ -238,7 +238,7 @@
 
   gtag('config', 'G-WNH06RG1T8');
 </script>
-<script defer src="/js/analytics.js"></script>
+<script defer src="/js/analytics.js?v=20261219"></script>
 </head>
 <body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
 <!-- ページローダー: regional.js がデータ注入完了後に is-hidden クラスを付与して非表示にする -->
@@ -1029,15 +1029,15 @@
 <div class="text-center mb-8 md:mb-12">
 <h3 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold mb-4">お問い合わせ・ご相談</h3>
 <p class="text-gray-300">
-                    運営代行や清掃品質の改善についてのご相談など、<br class="hidden sm:block">
-                    お気軽にお問い合わせください。担当者が迅速にご回答いたします。
+                    新規開業や運営会社の切り替えをご検討の方へ。<br class="hidden sm:block">
+                    物件の所在地とご希望に合わせて、対応範囲と費用をご案内します。
                 </p>
 </div>
-<div class="bg-white rounded-sm p-8 sm:p-12 shadow-2xl text-gray-800">
+<div class="bg-white rounded-sm p-4 sm:p-12 shadow-2xl text-gray-800">
 <div class="mb-6 rounded-sm border border-accent/40 bg-amber-50 px-4 py-4 text-sm leading-relaxed text-primary">
 <p class="font-bold">ご相談について</p>
 <p class="mt-1">対応可否の確認やお見積もり依頼など、ご相談内容を確認のうえ、詳しい内容をお伺いするヒアリングフォームをご案内いたします。</p>
-<p class="mt-2">なお、現在、お問い合わせの増加に伴い、清掃代行のみのご依頼は受け付けておりません。運営代行と清掃代行をあわせた形でのご相談をお願いいたします。</p>
+<p class="mt-2">清掃は運営代行とあわせて承ります。清掃のみのご依頼は現在受け付けておりません。</p>
 </div>
 <div class="mb-10 text-center">
 <p class="text-primary font-bold mb-4">＼ 最短レスポンス！お急ぎの方はこちら ／</p>
@@ -1062,9 +1062,9 @@
 <input class="w-full px-4 py-3 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition" id="email" name="email" required="" type="email">
 </div>
 </div>
-<div>
-<label class="block text-sm font-medium text-gray-700 mb-1" for="inquiry_type">ご相談内容（いずれか1つ）</label>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-2">
+<fieldset>
+<legend class="block text-sm font-medium text-gray-700 mb-1">ご相談内容（必須）</legend>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
 <label class="flex items-center space-x-2 p-3 border border-gray-200 rounded cursor-pointer hover:bg-gray-50 transition">
 <input checked="" class="text-primary focus:ring-primary rounded" name="inquiry_type" required="" type="radio" value="対応可否の確認">
 <span class="text-sm">対応可否の確認</span>
@@ -1074,15 +1074,49 @@
 <span class="text-sm">お見積もり依頼</span>
 </label>
 </div>
+</fieldset>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div>
+<label class="block text-sm font-medium mb-2" for="property-location">物件所在地（市区町村） <span class="text-red-700">必須</span></label>
+<input class="w-full px-3 py-3 border border-gray-300 rounded" id="property-location" name="property_location" type="text" required maxlength="80" placeholder="例）栃木県日光市" aria-describedby="location-help">
+<p class="mt-1 text-xs text-gray-600" id="location-help">番地は不要です。検討中の方は「未定」とご記入ください。</p>
 </div>
 <div>
-<label class="block text-sm font-medium text-gray-700 mb-1" for="message">お問い合わせ詳細</label>
-<textarea class="w-full px-4 py-3 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition" id="message" name="message" placeholder="対応可否の確認やお見積もり依頼など、ご相談の概要をご記入ください。" rows="5"></textarea>
+<label class="block text-sm font-medium mb-2" for="service-type">希望するサービス <span class="text-red-700">必須</span></label>
+<select class="w-full px-3 py-3 border border-gray-300 rounded bg-white" id="service-type" name="service_type" required>
+<option value="">選択してください</option>
+<option>運営代行＋清掃</option>
+<option>開業支援＋運営代行</option>
+<option>既存管理会社からの切り替え</option>
+<option>清掃・駆けつけのみ</option>
+<option>その他・相談して決めたい</option>
+</select>
+<p class="mt-2 text-sm text-amber-900" id="service-guidance" role="note" hidden>清掃のみのご依頼は現在休止中です。駆けつけのみをご希望の場合は、必要な対応を下の欄にご記入ください。対応の可否を確認します。</p>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2" for="property-status">物件の状況（任意）</label>
+<select class="w-full px-3 py-3 border border-gray-300 rounded bg-white" id="property-status" name="property_status">
+<option value="">選択してください</option>
+<option>所有している</option><option>借りている</option><option>購入・賃借を検討中</option><option>物件を探している</option><option>その他</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2" for="opening-time">開業時期（任意）</label>
+<select class="w-full px-3 py-3 border border-gray-300 rounded bg-white" id="opening-time" name="opening_time">
+<option value="">選択してください</option>
+<option>すでに営業中</option><option>3か月以内</option><option>4〜6か月後</option><option>7か月以上先</option><option>未定</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1" for="message">お問い合わせ詳細（任意）</label>
+<textarea class="w-full px-4 py-3 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition" id="message" name="message" placeholder="対応可否の確認やお見積もり依頼など、ご相談の概要をご記入ください。" rows="4"></textarea>
 </div>
 <div class="text-center pt-4">
 <button class="w-full sm:w-auto px-12 py-4 bg-primary hover:bg-secondary text-white font-bold rounded-sm shadow-lg transition duration-300 text-lg" type="submit">
                             送信する
                         </button>
+<p role="status" class="mt-3 text-sm text-primary"></p>
 </div>
 </form>
 </div>
@@ -1168,46 +1202,7 @@
             });
         })();
     </script>
-<!-- Contact Form: Netlify Forms via fetch API -->
-<script>
-            (function () {
-                var form = document.getElementById('contact-form');
-                if (!form) return;
-
-                form.addEventListener('submit', function (e) {
-                    e.preventDefault();
-
-                    var btn = form.querySelector('button[type="submit"]');
-                    if (btn) {
-                        btn.disabled = true;
-                        btn.textContent = '送信中...';
-                    }
-
-                    var body = new URLSearchParams(new FormData(form)).toString();
-
-                    fetch('/', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: body
-                    })
-                        .then(function (res) {
-                            if (res.ok) {
-                                window.location.href = '/thanks.html';
-                            } else {
-                                throw new Error('送信に失敗しました (status: ' + res.status + ')');
-                            }
-                        })
-                        .catch(function (err) {
-                            console.error(err);
-                            alert('送信中にエラーが発生しました。お手数ですが、LINEまたはメールにてお問い合わせください。');
-                            if (btn) {
-                                btn.disabled = false;
-                                btn.textContent = '送信する';
-                            }
-                        });
-                });
-            })();
-    </script>
+<script defer src="/js/contact.js"></script>
 <!-- Floating LINE Button -->
 <a class="line-button-floating hidden sm:flex items-center justify-center bg-[#06C755] hover:bg-[#05b04b] text-white p-4 rounded-full shadow-2xl transition group w-16 h-16 hover:w-auto hover:px-6" href="https://lin.ee/RtLPqmQ" rel="noopener noreferrer" target="_blank">
 <i class="fab fa-line text-3xl group-hover:mr-3 transition-all duration-300"></i>

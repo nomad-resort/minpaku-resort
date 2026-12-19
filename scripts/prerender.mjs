@@ -23,6 +23,8 @@
  *   CHROME_PATH=/path/to/chrome node scripts/prerender.mjs
  */
 
+import { buildPriority } from './build-priority.mjs';
+import { areas } from './priority-areas.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -158,6 +160,13 @@ async function main() {
   const cities = JSON.parse(fs.readFileSync(path.join(BASE_DIR, 'data', 'cities.json'), 'utf-8'));
   let slugs = Object.keys(cities).filter((k) => k !== 'japan');
   if (argSlugs.length) slugs = slugs.filter((s) => argSlugs.includes(s));
+
+  for (const slug of slugs.filter(s => Object.hasOwn(areas, s))) {
+    buildPriority(slug);
+    console.log(`✓ ${slug} (static)`);
+  }
+  slugs = slugs.filter(s => !Object.hasOwn(areas, s));
+  if (!slugs.length) return;
 
   console.log(`Chrome: ${chrome}`);
   console.log(`対象都市: ${slugs.length} 件\n`);
