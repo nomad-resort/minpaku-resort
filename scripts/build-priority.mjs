@@ -56,15 +56,25 @@ export function buildPriority(slug) {
       ]}
     ]
   };
-  const contact = section('contact')
+  let contact = section('contact')
     .replace('栃木県日光市',prefName+city)
     .replace('お問い合わせ・ご相談',short+'の物件について相談する')
     .replace('＼ 最短レスポンス！お急ぎの方はこちら ／','写真や間取りを共有したい方へ')
     .replace('または メールフォームより','メールでのご相談');
+  if (area.existingOnly) {
+    contact = contact
+      .replace('新規開業や運営会社の切り替えをご検討の方へ。', '営業条件を確認済みの施設で、運営の委託をご検討の方へ。')
+      .replace('<option>開業支援＋運営代行</option>', '')
+      .replace('開業時期（任意）', '運営の引き継ぎ希望時期（任意）')
+      .replace('<option>すでに営業中</option>', '');
+  }
   const questions = [...area.questions,
     ['清掃のみの依頼もできますか？','現在、清掃単独のご依頼は受け付けておりません。運営代行とあわせて、リネン交換や清掃の範囲をご相談ください。'],
     ['運営代行を依頼する前に、費用を確認できますか？','概算のお見積もりは無料です。所在地、間取り、想定人数と希望時期をお知らせください。詳細を伺ってから、初期費用と運営中の費用を分けてご案内します。']
   ];
+  const availability = area.existingOnly
+    ? '営業条件を確認済みの施設について、現在の運営体制と変更したい業務をお知らせください。'
+    : '開業予定の物件も、運営中の物件もご相談いただけます。まずは市区町村とご希望の業務をお知らせください。番地は不要です。';
   const html = `<!doctype html>
 <html lang="ja">
 <head>
@@ -111,7 +121,7 @@ ${logo}
 <p class="location">${prefName}　${city}</p>
 <h1 id="seo-h1">${city}の<span>民泊運営代行</span></h1>
 <p class="promise">${area.lead}</p>
-<p class="summary">${escape(d.heroSubcopy)}</p>
+<p class="summary">${escape(d.heroSubcopy)}${area.existingOnly ? ' <a class="text-link" href="'+area.source[1]+'">町の取扱基準を見る</a>' : ''}</p>
 <div class="actions">
 <a class="action" data-inquiry="対応可否の確認" href="#contact-form">物件の対応可否を確認 ${arrow}</a>
 <a class="text-link" data-inquiry="お見積もり依頼" href="#contact-form">無料見積もり ${arrow}</a>
@@ -158,9 +168,9 @@ ${simulator}
 ${modal}
 <section id="areas" class="wrap content columns">
 <div><p class="eyebrow">対応エリア</p><h2>${city}の現地対応</h2>
-<p>開業予定の物件も、運営中の物件もご相談いただけます。まずは市区町村とご希望の業務をお知らせください。番地は不要です。</p>
+<p>${availability}</p>
 <p><a class="text-link" href="#contact-form" data-inquiry="対応可否の確認">物件の対応可否を確認する ${arrow}</a></p>
-<p>開業手続きの最新情報は、<a class="text-link" href="${area.source[1]}">${area.source[0]}</a>をご確認ください。</p></div>
+<p>${area.existingOnly ? "町の方針は" : "開業手続きの最新情報は"}、<a class="text-link" href="${area.source[1]}">${area.source[0]}</a>をご確認ください。</p></div>
 <iframe title="${city}周辺の地図" loading="lazy" src="${escape(d.mapEmbedUrl)}" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </section>
 <section id="faq" class="tint"><div class="wrap content columns">
@@ -185,6 +195,7 @@ ${area.related.map(k=>`<a href="/${k}/">${cities[k].cityShort}の民泊運営代
 </body>
 </html>
 `;
+  fs.mkdirSync(slug, { recursive: true });
   fs.writeFileSync(slug + '/index.html', html);
 }
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === import.meta.filename) {
