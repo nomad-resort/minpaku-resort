@@ -256,7 +256,9 @@
       heroSection.style.backgroundSize = 'cover';
       heroSection.style.backgroundPosition = 'center';
     }
-    setText('seo-h1', `${d.cityShort}の民泊 運営代行・清掃代行ならMinpaku Resort（民泊リゾート）`);
+    if (!document.getElementById('focus')) {
+      setText('seo-h1', `${d.cityShort}の民泊 運営代行・清掃代行ならMinpaku Resort（民泊リゾート）`);
+    }
     setText('hero-tagline', d.heroTagline);
     setText('hero-copy', d.heroCopy);
     setText('hero-subcopy', d.heroSubcopy);
@@ -368,9 +370,9 @@
     }
 
     if (d.cityKey === 'japan') {
-      setText('areas-title', '全国 対応可能エリア');
+      setText('areas-title', '地域別のサービス案内');
       setText('areas-description',
-        '北海道から沖縄まで全国47都道府県のエリアに対応しています。掲載のない地域もお気軽にご相談ください。'
+        '物件の所在地とご希望の業務に応じて、現地対応の可否を個別に確認します。'
       );
 
       const listEl = document.getElementById('municipalities-list');
@@ -448,6 +450,11 @@
         });
       }
     } else {
+      if (document.getElementById('focus')) {
+        const map = document.getElementById('area-map');
+        if (map && d.mapEmbedUrl) map.src = d.mapEmbedUrl;
+        return;
+      }
       setText('areas-title', `${d.prefShort} 対応可能エリア`);
       setText('areas-description',
         `${d.cityShort}を含む${d.prefName}内の主要エリアを中心にサービスを提供しております。掲載のない地域もお気軽にご相談ください。`
@@ -910,7 +917,7 @@
     // 都市ページのみ、自都市の市区町村座標をバックグラウンドで先取りしておく
     // → ユーザーが郵便番号を入力し終える頃にはキャッシュ済みになる
     // 全国ページは対象が43都市分と多すぎるため、入力後に該当県のぶんだけ取得する
-    if (!isNational) {
+    if (!isNational && !document.getElementById('area-config')) {
       Promise.all(
         bases[0].municipalities.map((m) => getMunicipalityCoords(bases[0].prefName, m))
       ).catch(() => { });
@@ -1318,6 +1325,25 @@
       img.onload = img.onerror = () => { clearTimeout(t); resolve(); };
       img.src = url;
     });
+  }
+
+  // Priority pages ship with complete static content and a small simulator config.
+  const areaConfig = document.getElementById('area-config');
+  if (areaConfig) {
+    initSimulator(JSON.parse(areaConfig.textContent));
+    const feed = document.getElementById('note-feed');
+    if (feed && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          renderNoteFeed();
+        }
+      }, {rootMargin: '500px'});
+      observer.observe(feed);
+    } else {
+      renderNoteFeed();
+    }
+    return;
   }
 
   const loaderTimeout = setTimeout(hideLoader, 5000);

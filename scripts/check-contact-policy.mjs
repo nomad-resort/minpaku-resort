@@ -32,6 +32,14 @@ for (const relativePath of contactFiles) {
       radioValues.some((value) => !requiredValues.includes(value))) {
     failures.push(`${relativePath}: inquiry options must be exactly the two approved radio buttons`);
   }
+  for (const field of ['property_location', 'service_type', 'property_status', 'opening_time']) {
+    const control = html.match(new RegExp(`<(?:input|select)[^>]*name="${field}"[^>]*>`))?.[0];
+    if (!control) failures.push(`${relativePath}: missing ${field}`);
+    else if (control.includes('required') !== ['property_location', 'service_type'].includes(field)) {
+      failures.push(`${relativePath}: incorrect required setting for ${field}`);
+    }
+  }
+  if (!html.includes('src="/js/contact.js"')) failures.push(`${relativePath}: missing contact script`);
   if (html.includes(forbiddenText)) failures.push(`${relativePath}: outdated cleaning-only FAQ remains`);
 }
 

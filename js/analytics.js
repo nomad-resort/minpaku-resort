@@ -57,27 +57,36 @@
       return;
     }
 
-    if (href === '#contact' || /問い合わせ|お問合せ|相談|見積/.test(label)) {
+    if (target.closest('#focus') && /^\/[a-z]+\/$/.test(href)) {
+      sendEvent('select_area', { destination_city: href.split('/')[1] });
+    }
+
+    if (href === '#contact' || href === '#contact-form' || /問い合わせ|お問合せ|相談|見積/.test(label)) {
       sendEvent('click_estimate', {
         cta_text: label,
+        cta_section: target.closest('section')?.id || 'navigation',
         link_url: href,
       });
     }
   });
 
+  document.addEventListener('contact:success', function (event) {
+    if (event.target.id !== 'contact-form') return;
+    const params = {
+      lead_type: 'form',
+      method: 'contact_form',
+      form_id: 'contact-form',
+      inquiry_type: event.detail.inquiryType,
+      service_type: event.detail.serviceType,
+    };
+    // generate_lead also includes LINE and phone clicks in the existing reports.
+    sendEvent('contact_form_success', params);
+    sendEvent('generate_lead', params);
+  });
+
   document.addEventListener('submit', function (event) {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
-
-    if (form.id === 'contact-form' || form.name === 'contact') {
-      sendEvent('generate_lead', {
-        lead_type: 'form',
-        method: 'contact_form',
-        form_id: form.id || form.name || 'contact',
-      });
-      return;
-    }
-
     if (form.id === 'sim-form') {
       sendEvent('calculate_estimate', {
         form_id: 'sim-form',
