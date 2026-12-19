@@ -7,7 +7,7 @@
  * エンドポイント: /.netlify/functions/note-feed
  */
 
-const https = require('https');
+import https from 'node:https';
 
 const RSS_URL = 'https://note.com/minpaku_resort/rss/';
 // ─── HTTP fetch ───────────────────────────────────────────────────────────────
@@ -102,7 +102,7 @@ function parseRSS(xml) {
 
 // ─── Netlify Function ハンドラー ──────────────────────────────────────────────
 
-exports.handler = async function () {
+export const handler = async function () {
   try {
     const xml = await fetchUrl(RSS_URL);
     const articles = parseRSS(xml);
